@@ -2,6 +2,26 @@
   "checks": [
     {
       "command": [
+        "bash",
+        "-n",
+        "scripts/e2e-playtest.sh",
+        "scripts/mac-smoke.sh",
+        "scripts/setup-macos.sh"
+      ],
+      "environment": [],
+      "id": "shell",
+      "max_output_bytes": 1048576,
+      "paths": [
+        "scripts/**"
+      ],
+      "required_for": [
+        "verifying",
+        "archived"
+      ],
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
         "rustup",
         "run",
         "stable",
@@ -53,7 +73,8 @@
         ".cargo/**",
         "src/**",
         "tests/**",
-        "assets/**"
+        "assets/**",
+        "scripts/**"
       ],
       "required_for": [
         "verifying",
@@ -83,7 +104,8 @@
         ".cargo/**",
         "src/**",
         "tests/**",
-        "assets/**"
+        "assets/**",
+        "scripts/**"
       ],
       "required_for": [
         "verifying",

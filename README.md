@@ -31,6 +31,14 @@ The build fetches a pinned `styrene-rs` Git revision automatically. A separate s
 
 ## Mac Smoke Test
 
+For an automated headless end-to-end round using two independent processes:
+
+```bash
+./scripts/e2e-playtest.sh
+```
+
+The harness boots isolated host and join peers, transfers the direct connection ticket, accepts the invitation, plays seven acknowledged moves over TCP/LXMF, and verifies the same Red win and state digest on both processes. It exits nonzero and retains both peer logs if either process fails, stalls, or diverges.
+
 For two isolated windows on one Mac:
 
 ```bash

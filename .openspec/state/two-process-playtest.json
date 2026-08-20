@@ -1,0 +1,71 @@
+{
+  "archive_path": "openspec/archive/2026-08-20-two-process-playtest",
+  "change": "two-process-playtest",
+  "history": [
+    {
+      "actor": "cwilson",
+      "event_digest": "642a16216523ee54f08105fc6d490e7620fa7aabf1325eabae38436b57deb766",
+      "from": "proposed",
+      "gate_digest": "3a6c40c657e24095ae597bed5676b2b7fd4f00fc4a123e942db34b49a5a1493d",
+      "previous_event_digest": null,
+      "recorded_at": "2026-08-20T23:40:25Z",
+      "sequence": 1,
+      "to": "specced"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "6894773c5301b2c1252883da0b8c307a632db2beae6978ee59d21bfcb76e6988",
+      "from": "specced",
+      "gate_digest": "c5b05ec686a5aeb7890eea06f4c26bf4c9fed38197cbda98e33a2ba11febc769",
+      "previous_event_digest": "642a16216523ee54f08105fc6d490e7620fa7aabf1325eabae38436b57deb766",
+      "recorded_at": "2026-08-20T23:40:25Z",
+      "sequence": 2,
+      "to": "planned"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "fa44c3add2a1764a9e7d77f47883055f30df0c628baa30975a375d993eea331a",
+      "from": "planned",
+      "gate_digest": "c81a4a7ea6803bd9146e325d58489d87cd31e44e4df31c5552afff275ab79313",
+      "previous_event_digest": "6894773c5301b2c1252883da0b8c307a632db2beae6978ee59d21bfcb76e6988",
+      "recorded_at": "2026-08-20T23:40:46Z",
+      "sequence": 3,
+      "to": "testing"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "0835375de74f7f56a993bbf511e6c4ffd5c1adec5216ecd375cf34b18a9b4dd6",
+      "from": "testing",
+      "gate_digest": "4513e6b8e91a049cdd891d2031f376be7218149392eff142c31d884ce723a838",
+      "previous_event_digest": "fa44c3add2a1764a9e7d77f47883055f30df0c628baa30975a375d993eea331a",
+      "recorded_at": "2026-08-20T23:40:54Z",
+      "sequence": 4,
+      "to": "implementing"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "3f36007aaff3c00dab268e043c94c779b58d82ceccb7afc329fc5788a3c70282",
+      "from": "implementing",
+      "gate_digest": "016f429b1f5fa2b705c5b077825505b61ae4034fd12f6353e4e8b82d3ed4cb6b",
+      "previous_event_digest": "0835375de74f7f56a993bbf511e6c4ffd5c1adec5216ecd375cf34b18a9b4dd6",
+      "recorded_at": "2026-08-20T23:47:17Z",
+      "sequence": 5,
+      "to": "verifying"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "25cfd2bd23caf3831f3278dde252ffd5f7fae8ffeccaba549ba83436cc7c0e44",
+      "from": "verifying",
+      "gate_digest": "5411c5aeb9e448cd26548b54a86d27b7d79b1ccd6ddfd2034d1ab234e18bbc47",
+      "previous_event_digest": "3f36007aaff3c00dab268e043c94c779b58d82ceccb7afc329fc5788a3c70282",
+      "recorded_at": "2026-08-20T23:49:14Z",
+      "sequence": 6,
+      "to": "archived"
+    }
+  ],
+  "registered_tests": [
+    "tests/e2e_playtest.rs"
+  ],
+  "stage": "archived",
+  "version": 2
+}
