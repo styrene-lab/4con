@@ -1,0 +1,73 @@
+{
+  "archive_path": "openspec/archive/2026-08-19-lxmf-peer-matches",
+  "change": "lxmf-peer-matches",
+  "history": [
+    {
+      "actor": "cwilson",
+      "event_digest": "53149bf211a0bf3cb10c8933ab3e9223e794628c1e9dbaa8223c1d5ab7dea0bd",
+      "from": "proposed",
+      "gate_digest": "727d4a10f3cf0e1d53285d3f68fd356edb6dd89db55608868386f428d8cfbfb8",
+      "previous_event_digest": null,
+      "recorded_at": "2026-08-19T17:09:42Z",
+      "sequence": 1,
+      "to": "specced"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "2e2ff399b6e5ea565c44e2c4c620c067d62de9b8e1051fdc20b81f3d1bdb17ce",
+      "from": "specced",
+      "gate_digest": "9661dbb6f85ce6b75649f6009daa1a54066858f038c7bf07d7eff595054c853b",
+      "previous_event_digest": "53149bf211a0bf3cb10c8933ab3e9223e794628c1e9dbaa8223c1d5ab7dea0bd",
+      "recorded_at": "2026-08-19T17:10:56Z",
+      "sequence": 2,
+      "to": "planned"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "4950343cd59b3f2924cae26b56916b73740f30c720f403adc52782c4ee38d595",
+      "from": "planned",
+      "gate_digest": "c7d01f6022151ab3a8d353a7c3f82565e81432ba50b9adb8cc730dae4e19903b",
+      "previous_event_digest": "2e2ff399b6e5ea565c44e2c4c620c067d62de9b8e1051fdc20b81f3d1bdb17ce",
+      "recorded_at": "2026-08-19T17:11:58Z",
+      "sequence": 3,
+      "to": "testing"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "f81f4682f65f6c59097000010f75e42a6ce1d437704ff041c4b8a862516b870f",
+      "from": "testing",
+      "gate_digest": "42598cf6300109460c66b574d222800783001c2dc13ec39b227e91cb88862711",
+      "previous_event_digest": "4950343cd59b3f2924cae26b56916b73740f30c720f403adc52782c4ee38d595",
+      "recorded_at": "2026-08-19T17:11:58Z",
+      "sequence": 4,
+      "to": "implementing"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "c5f4e7554879d5b87a60085c42d4f6dcde504d41d07c492a01294100641bbddd",
+      "from": "implementing",
+      "gate_digest": "e7e44c4a06cc4fffd1ebdb885b49733c286fdff9294e3fe0594eb5be4e09c8f1",
+      "previous_event_digest": "f81f4682f65f6c59097000010f75e42a6ce1d437704ff041c4b8a862516b870f",
+      "recorded_at": "2026-08-19T17:31:05Z",
+      "sequence": 5,
+      "to": "verifying"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "0fd693c4bca381bfe2b7f5d1a60865910cf19f39423e3d51e12b5b35565d8b68",
+      "from": "verifying",
+      "gate_digest": "43d26b58fcf31efb5b3e1ca4f271a5d5f87b26ac026649c90da931af16544d90",
+      "previous_event_digest": "c5f4e7554879d5b87a60085c42d4f6dcde504d41d07c492a01294100641bbddd",
+      "recorded_at": "2026-08-19T17:39:28Z",
+      "sequence": 6,
+      "to": "archived"
+    }
+  ],
+  "registered_tests": [
+    "tests/lxmf_peer_delivery.rs",
+    "tests/peer_session.rs",
+    "tests/protocol.rs"
+  ],
+  "stage": "archived",
+  "version": 2
+}

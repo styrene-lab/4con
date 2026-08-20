@@ -1,0 +1,71 @@
+{
+  "archive_path": "openspec/archive/2026-08-19-playable-4con-foundation",
+  "change": "playable-4con-foundation",
+  "history": [
+    {
+      "actor": "cwilson",
+      "event_digest": "dbb667044ca3dfd07ae34fb645d4d1d1c4f4b88caec5463ed27c1353bc49dbc3",
+      "from": "proposed",
+      "gate_digest": "f77af2c4d40e294f0d68a778887b2c6e44ecdc611bb83d8951d54e4844ba8215",
+      "previous_event_digest": null,
+      "recorded_at": "2026-08-19T16:39:22Z",
+      "sequence": 1,
+      "to": "specced"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "72c9cf2d625c41d765529d9e9899d70cfa8e1bd7a9f62d8252de3bb09a2ad86f",
+      "from": "specced",
+      "gate_digest": "dd684ce2ae27393fb55c2ab4a2b703198857dfc1079f410d0c7b4fd32459ff2d",
+      "previous_event_digest": "dbb667044ca3dfd07ae34fb645d4d1d1c4f4b88caec5463ed27c1353bc49dbc3",
+      "recorded_at": "2026-08-19T16:40:12Z",
+      "sequence": 2,
+      "to": "planned"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "7ae86bfae780a894800f20836fc42b2300485a297c2ff40c9a94edc6751fbc90",
+      "from": "planned",
+      "gate_digest": "77ad16f744f71867539fb0b70f2d00c734a36c1666f3ba1f68dfccbc38006efd",
+      "previous_event_digest": "72c9cf2d625c41d765529d9e9899d70cfa8e1bd7a9f62d8252de3bb09a2ad86f",
+      "recorded_at": "2026-08-19T16:40:43Z",
+      "sequence": 3,
+      "to": "testing"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "4bef819038255aa3e655a0e5863362073486a243716f81c0df274c769c76ad6d",
+      "from": "testing",
+      "gate_digest": "e7d1b57d244d15d23814bf0297d348be20afdf3b58d19e43174a719632f3b007",
+      "previous_event_digest": "7ae86bfae780a894800f20836fc42b2300485a297c2ff40c9a94edc6751fbc90",
+      "recorded_at": "2026-08-19T16:40:43Z",
+      "sequence": 4,
+      "to": "implementing"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "cc45ef0bc85103d10286b8510ab3e727bafc11c4a6459390e6993e13ed29f6d0",
+      "from": "implementing",
+      "gate_digest": "4be0b9c78d2a4d9fceca1efcce09a310d28d7f4ce01c20fe651a4c3cc97b90d7",
+      "previous_event_digest": "4bef819038255aa3e655a0e5863362073486a243716f81c0df274c769c76ad6d",
+      "recorded_at": "2026-08-19T16:55:23Z",
+      "sequence": 5,
+      "to": "verifying"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "9f14c63fa1e8a3e79decb6b8b6e3527e0708803af1156269303ec92b51f25930",
+      "from": "verifying",
+      "gate_digest": "7f3dfa1bbb9bb23de18f5fb0aaa04fe6a86d27b38503d2b3b648387027ca1499",
+      "previous_event_digest": "cc45ef0bc85103d10286b8510ab3e727bafc11c4a6459390e6993e13ed29f6d0",
+      "recorded_at": "2026-08-19T16:58:13Z",
+      "sequence": 6,
+      "to": "archived"
+    }
+  ],
+  "registered_tests": [
+    "tests/domain.rs"
+  ],
+  "stage": "archived",
+  "version": 2
+}

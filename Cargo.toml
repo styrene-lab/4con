@@ -1,0 +1,34 @@
+[package]
+name = "fourcon"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/styrene-lab/4con"
+
+[lib]
+name = "fourcon"
+path = "src/lib.rs"
+
+[dependencies]
+base64 = "0.22"
+bevy = { version = "0.19.1", default-features = false, features = ["ui"] }
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+styrene-ipc = { git = "https://github.com/styrene-lab/styrene-rs.git", rev = "33df7a33056385c6b591f282afc667dd708161c4" }
+styrened = { git = "https://github.com/styrene-lab/styrene-rs.git", rev = "33df7a33056385c6b591f282afc667dd708161c4" }
+thiserror = "2"
+tokio = { version = "1.44", features = ["rt", "sync", "time"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+styrene-e2e = { git = "https://github.com/styrene-lab/styrene-rs.git", rev = "33df7a33056385c6b591f282afc667dd708161c4" }
+tempfile = "3"
+tokio = { version = "1.44", features = ["full", "test-util"] }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

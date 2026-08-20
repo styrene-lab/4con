@@ -1,0 +1,71 @@
+{
+  "archive_path": "openspec/archive/2026-08-20-direct-mobile-host-join",
+  "change": "direct-mobile-host-join",
+  "history": [
+    {
+      "actor": "cwilson",
+      "event_digest": "daa7d9adf2da514a29087459ab277d705d7f19fabc0ff8d6e0b7e320f5243539",
+      "from": "proposed",
+      "gate_digest": "87f9655533052cbbb6e52dd2a03eb682ca360575cbaf88c2dfb75cd54d757acf",
+      "previous_event_digest": null,
+      "recorded_at": "2026-08-20T18:25:57Z",
+      "sequence": 1,
+      "to": "specced"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "f384b92065b58214c14518499e587f2a30782883dfc0b6e7fecc8dbca3760057",
+      "from": "specced",
+      "gate_digest": "e3459cfc2dc81e5d8fc37bb3be3d1801cd2e1a4a2194464defd2d809e4e255b8",
+      "previous_event_digest": "daa7d9adf2da514a29087459ab277d705d7f19fabc0ff8d6e0b7e320f5243539",
+      "recorded_at": "2026-08-20T18:25:57Z",
+      "sequence": 2,
+      "to": "planned"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "25081dd18335065ca536a4d671ea4ff16e5788576672adba73d3bb14c03deb51",
+      "from": "planned",
+      "gate_digest": "c6b4d8c8150e105c86b960de0535708397cc15dcbb21ee5801573658fa741ed9",
+      "previous_event_digest": "f384b92065b58214c14518499e587f2a30782883dfc0b6e7fecc8dbca3760057",
+      "recorded_at": "2026-08-20T18:27:15Z",
+      "sequence": 3,
+      "to": "testing"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "386d02cd88ad1a26c8fbd2b8dc5079a5761a7bae2b9c010f37137f5b99e88dd4",
+      "from": "testing",
+      "gate_digest": "256887aa916a5828d2c2a02028c1f68f7c0bae5f52d04917376e5dab38db067c",
+      "previous_event_digest": "25081dd18335065ca536a4d671ea4ff16e5788576672adba73d3bb14c03deb51",
+      "recorded_at": "2026-08-20T18:27:34Z",
+      "sequence": 4,
+      "to": "implementing"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "1a9df19617d24c5ff953f62a74ef907215b41ebfd2bc89a97131f6e5c173ae91",
+      "from": "implementing",
+      "gate_digest": "1a0c0d8c8576196aefcc5aab99296fe3f5b53fdd4e1022ab517918236e8f7997",
+      "previous_event_digest": "386d02cd88ad1a26c8fbd2b8dc5079a5761a7bae2b9c010f37137f5b99e88dd4",
+      "recorded_at": "2026-08-20T18:35:02Z",
+      "sequence": 5,
+      "to": "verifying"
+    },
+    {
+      "actor": "cwilson",
+      "event_digest": "95c78a689a7a03dcd3562e6dec5fab70835597a28961da993b5563e7a8ebfef9",
+      "from": "verifying",
+      "gate_digest": "118511c38815c290524e1fcd0f31b56392694ba65daf57969aa8a1f17f84e552",
+      "previous_event_digest": "1a9df19617d24c5ff953f62a74ef907215b41ebfd2bc89a97131f6e5c173ae91",
+      "recorded_at": "2026-08-20T18:36:12Z",
+      "sequence": 6,
+      "to": "archived"
+    }
+  ],
+  "registered_tests": [
+    "tests/direct_mobile.rs"
+  ],
+  "stage": "archived",
+  "version": 2
+}

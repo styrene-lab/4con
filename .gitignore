@@ -1,0 +1,10 @@
+/target/
+/.4con/
+.DS_Store
+*.log
+
+# OpenSpec receipts bind to local executable paths and are regenerated locally.
+/.openspec/approvals/
+/.openspec/archive-journal/
+/.openspec/checks/
+/.openspec/lock

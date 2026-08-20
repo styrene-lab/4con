@@ -1,0 +1,111 @@
+{
+  "checks": [
+    {
+      "command": [
+        "rustup",
+        "run",
+        "stable",
+        "cargo",
+        "fmt",
+        "--package",
+        "fourcon",
+        "--",
+        "--check"
+      ],
+      "environment": [],
+      "id": "format",
+      "max_output_bytes": 1048576,
+      "paths": [
+        "Cargo.*",
+        "rust-toolchain*",
+        ".cargo/**",
+        "src/**",
+        "tests/**"
+      ],
+      "required_for": [
+        "verifying",
+        "archived"
+      ],
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "rustup",
+        "run",
+        "stable",
+        "cargo",
+        "clippy",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "environment": [
+        "CI",
+        "RUSTFLAGS"
+      ],
+      "id": "clippy",
+      "max_output_bytes": 1048576,
+      "paths": [
+        "Cargo.*",
+        "rust-toolchain*",
+        ".cargo/**",
+        "src/**",
+        "tests/**",
+        "assets/**"
+      ],
+      "required_for": [
+        "verifying",
+        "archived"
+      ],
+      "timeout_seconds": 900
+    },
+    {
+      "command": [
+        "rustup",
+        "run",
+        "stable",
+        "cargo",
+        "test",
+        "--all-targets",
+        "--all-features"
+      ],
+      "environment": [
+        "CI",
+        "RUSTFLAGS"
+      ],
+      "id": "test",
+      "max_output_bytes": 1048576,
+      "paths": [
+        "Cargo.*",
+        "rust-toolchain*",
+        ".cargo/**",
+        "src/**",
+        "tests/**",
+        "assets/**"
+      ],
+      "required_for": [
+        "verifying",
+        "archived"
+      ],
+      "timeout_seconds": 900
+    }
+  ],
+  "required_approvals": {
+    "archived": [
+      "reviewer"
+    ],
+    "implementing": [],
+    "planned": [
+      "technical"
+    ],
+    "specced": [
+      "product"
+    ],
+    "testing": [],
+    "verifying": []
+  },
+  "trust_mode": "local-advisory",
+  "version": 2
+}
