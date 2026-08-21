@@ -6,6 +6,7 @@ use bevy::prelude::*;
 use bevy::window::PrimaryWindow;
 use styrene_ipc::traits::Daemon;
 
+use crate::ai::{Difficulty, choose_move};
 use crate::domain::{COLUMNS, Coordinate, Match, PlacementError, Player, ROWS, RoundResult};
 use crate::network::bridge::{BridgeEvent, StyreneBridge, SubmitError};
 use crate::network::protocol::{Envelope, MessageBody};
@@ -35,6 +36,7 @@ impl Plugin for FourconPlugin {
             .init_resource::<InputState>()
             .init_resource::<SafeAreaInsets>()
             .init_resource::<PeerPlay>()
+            .init_resource::<ComputerOpponent>()
             .add_systems(Startup, setup)
             .add_systems(
                 Update,
@@ -44,6 +46,7 @@ impl Plugin for FourconPlugin {
                     read_action_buttons,
                     poll_peer_network,
                     apply_column_selection,
+                    apply_computer_turn,
                     synchronize_ui,
                     apply_responsive_layout,
                 )
@@ -63,6 +66,34 @@ struct GameSession {
 struct InputState {
     focused_column: usize,
     pending_column: Option<usize>,
+}
+
+#[derive(Resource)]
+struct ComputerOpponent {
+    enabled: bool,
+    difficulty: Difficulty,
+    variation: u64,
+    think_timer: Timer,
+    thinking: bool,
+}
+
+impl Default for ComputerOpponent {
+    fn default() -> Self {
+        Self {
+            enabled: false,
+            difficulty: Difficulty::default(),
+            variation: 0,
+            think_timer: Timer::from_seconds(0.35, TimerMode::Once),
+            thinking: false,
+        }
+    }
+}
+
+impl ComputerOpponent {
+    fn cancel_thinking(&mut self) {
+        self.thinking = false;
+        self.think_timer.reset();
+    }
 }
 
 #[derive(Resource, Default)]
@@ -309,6 +340,9 @@ enum SessionAction {
     NewRound,
     RequestReset,
     AcceptPeer,
+    ComputerDecrease,
+    ComputerToggle,
+    ComputerIncrease,
     ConfirmReset,
     CancelReset,
 }
@@ -502,6 +536,34 @@ fn setup(mut commands: Commands) {
                         spawn_action_button(actions, SessionAction::RequestReset, "RESET MATCH");
                         spawn_action_button(actions, SessionAction::AcceptPeer, "ACCEPT PEER");
                     });
+
+                content
+                    .spawn(Node {
+                        width: percent(100),
+                        justify_content: JustifyContent::Center,
+                        column_gap: px(8),
+                        ..default()
+                    })
+                    .with_children(|actions| {
+                        spawn_sized_action_button(
+                            actions,
+                            SessionAction::ComputerDecrease,
+                            "-",
+                            64.0,
+                        );
+                        spawn_sized_action_button(
+                            actions,
+                            SessionAction::ComputerToggle,
+                            "VS CPU",
+                            120.0,
+                        );
+                        spawn_sized_action_button(
+                            actions,
+                            SessionAction::ComputerIncrease,
+                            "+",
+                            64.0,
+                        );
+                    });
             });
 
             root.spawn((
@@ -600,11 +662,20 @@ fn spawn_action_button(
     action: SessionAction,
     label: &'static str,
 ) {
+    spawn_sized_action_button(parent, action, label, 120.0);
+}
+
+fn spawn_sized_action_button(
+    parent: &mut ChildSpawnerCommands,
+    action: SessionAction,
+    label: &'static str,
+    min_width: f32,
+) {
     let mut button = parent.spawn((
         action,
         Button,
         Node {
-            min_width: px(120),
+            min_width: px(min_width),
             min_height: px(48),
             padding: UiRect::axes(px(14), px(10)),
             align_items: AlignItems::Center,
@@ -632,11 +703,15 @@ fn spawn_action_button(
 fn read_column_buttons(
     mut buttons: Query<(&Interaction, &ColumnButton, &mut BackgroundColor), Changed<Interaction>>,
     session: Res<GameSession>,
+    computer: Res<ComputerOpponent>,
+    peer: Res<PeerPlay>,
     mut input: ResMut<InputState>,
 ) {
     for (interaction, column, mut background) in &mut buttons {
         *background = match *interaction {
-            Interaction::Pressed if !session.confirm_reset => {
+            Interaction::Pressed
+                if !session.confirm_reset && !computer_owns_turn(&computer, &session, &peer) =>
+            {
                 input.focused_column = column.0;
                 input.queue(column.0);
                 BackgroundColor(BOARD_HOVER)
@@ -650,9 +725,11 @@ fn read_column_buttons(
 fn read_keyboard(
     keys: Res<ButtonInput<KeyCode>>,
     session: Res<GameSession>,
+    computer: Res<ComputerOpponent>,
+    peer: Res<PeerPlay>,
     mut input: ResMut<InputState>,
 ) {
-    if session.confirm_reset {
+    if session.confirm_reset || computer_owns_turn(&computer, &session, &peer) {
         return;
     }
 
@@ -688,6 +765,7 @@ fn read_action_buttons(
     mut session: ResMut<GameSession>,
     mut input: ResMut<InputState>,
     mut peer: ResMut<PeerPlay>,
+    mut computer: ResMut<ComputerOpponent>,
 ) {
     for (interaction, action, mut background) in &mut buttons {
         *background = match *interaction {
@@ -704,6 +782,32 @@ fn read_action_buttons(
                         }
                         Err(PeerPlayError::NoInvitation) => "No peer invitation is waiting".into(),
                         Err(error) => format!("Could not accept peer: {error:?}"),
+                    };
+                    return;
+                }
+                if matches!(
+                    action,
+                    SessionAction::ComputerDecrease
+                        | SessionAction::ComputerToggle
+                        | SessionAction::ComputerIncrease
+                ) {
+                    if peer.bridge.is_some() {
+                        session.feedback =
+                            "Computer play is unavailable during a network match".into();
+                        return;
+                    }
+                    match action {
+                        SessionAction::ComputerDecrease => computer.difficulty.decrease(),
+                        SessionAction::ComputerToggle => computer.enabled = !computer.enabled,
+                        SessionAction::ComputerIncrease => computer.difficulty.increase(),
+                        _ => unreachable!(),
+                    }
+                    computer.cancel_thinking();
+                    input.pending_column = None;
+                    session.feedback = if computer.enabled {
+                        format!("Computer difficulty {}", computer.difficulty.value())
+                    } else {
+                        format!("Computer difficulty {} (off)", computer.difficulty.value())
                     };
                     return;
                 }
@@ -729,10 +833,14 @@ fn read_action_buttons(
                         }
                     }
                     SessionAction::AcceptPeer => unreachable!(),
+                    SessionAction::ComputerDecrease
+                    | SessionAction::ComputerToggle
+                    | SessionAction::ComputerIncrease => unreachable!(),
                     SessionAction::ConfirmReset => {
                         session.game.reset();
                         session.feedback.clear();
                         session.confirm_reset = false;
+                        computer.cancel_thinking();
                     }
                     SessionAction::CancelReset => session.confirm_reset = false,
                 }
@@ -809,11 +917,15 @@ fn apply_column_selection(
     mut session: ResMut<GameSession>,
     mut input: ResMut<InputState>,
     mut peer: ResMut<PeerPlay>,
+    computer: Res<ComputerOpponent>,
 ) {
     let Some(column) = input.pending_column.take() else {
         return;
     };
     if session.confirm_reset {
+        return;
+    }
+    if computer_owns_turn(&computer, &session, &peer) {
         return;
     }
 
@@ -852,10 +964,57 @@ fn apply_column_selection(
     }
 }
 
+fn apply_computer_turn(
+    time: Res<Time>,
+    mut session: ResMut<GameSession>,
+    peer: Res<PeerPlay>,
+    mut computer: ResMut<ComputerOpponent>,
+) {
+    if !computer_owns_turn(&computer, &session, &peer) {
+        computer.cancel_thinking();
+        return;
+    }
+    if !computer.thinking {
+        computer.thinking = true;
+        computer.think_timer.reset();
+        session.feedback = format!("Computer level {} is thinking", computer.difficulty.value());
+        return;
+    }
+    computer.think_timer.tick(time.delta());
+    if !computer.think_timer.just_finished() {
+        return;
+    }
+
+    let selected = choose_move(
+        session.game.round(),
+        computer.difficulty,
+        computer.variation,
+    );
+    computer.variation = computer.variation.wrapping_add(1);
+    computer.cancel_thinking();
+    session.feedback = match selected {
+        Some(column) => match session.game.place(column) {
+            Ok(_) => String::new(),
+            Err(error) => format!("Computer move failed: {error}"),
+        },
+        None => "Computer found no legal move".into(),
+    };
+}
+
+fn computer_owns_turn(computer: &ComputerOpponent, session: &GameSession, peer: &PeerPlay) -> bool {
+    computer.enabled
+        && peer.bridge.is_none()
+        && peer.session.is_none()
+        && !session.confirm_reset
+        && session.game.round().result() == RoundResult::InProgress
+        && session.game.round().active_player() == Player::Yellow
+}
+
 fn synchronize_ui(
     session: Res<GameSession>,
     input: Res<InputState>,
     peer: Res<PeerPlay>,
+    computer: Res<ComputerOpponent>,
     mut ui: UiBindings,
 ) {
     let round = session.game.round();
@@ -920,7 +1079,11 @@ fn synchronize_ui(
     for (score, mut text) in &mut ui.scores {
         text.0 = session.game.score(score.0).to_string();
     }
-    ui.network.0 = peer.status().to_uppercase();
+    ui.network.0 = if peer.bridge.is_none() && computer.enabled {
+        format!("COMPUTER LEVEL {}", computer.difficulty.value())
+    } else {
+        peer.status().to_uppercase()
+    };
     ui.accept_peer.display = if peer.pending_invitation().is_some() {
         Display::Flex
     } else {
@@ -992,5 +1155,24 @@ mod tests {
         input.queue(5);
 
         assert_eq!(input.pending_column, Some(2));
+    }
+
+    #[test]
+    fn computer_only_owns_local_yellow_turns() {
+        let computer = ComputerOpponent {
+            enabled: true,
+            ..default()
+        };
+        let mut session = GameSession::default();
+        let mut peer = PeerPlay::default();
+
+        assert!(!computer_owns_turn(&computer, &session, &peer));
+        session.game.place(0).unwrap();
+        assert!(computer_owns_turn(&computer, &session, &peer));
+
+        let local = PeerAddress::new("local", "local-delivery");
+        let (network, _) = PeerSession::host(local, "remote-delivery", SessionIds::random());
+        peer.session = Some(network);
+        assert!(!computer_owns_turn(&computer, &session, &peer));
     }
 }

@@ -4,6 +4,10 @@
 
 The current test target is two Macs on the same LAN. Android and iOS packaging is not included yet.
 
+## Computer Opponent
+
+Local play includes an optional Human Red versus Computer Yellow mode. Use `VS CPU` to toggle it and `-` / `+` to select difficulty `0..10`. Level 0 deliberately varies and makes mistakes; higher levels add tactical safeguards and progressively deeper alpha-beta search. Level 10 is designed to be extremely strong, but is not represented as a formal perfect solver because a perfect Red player has a solved first-player win.
+
 ## Prerequisites
 
 - macOS on Apple Silicon or Intel
